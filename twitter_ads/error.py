@@ -10,10 +10,10 @@ class Error(Exception):
         self._response = response
         self._code = kwargs.get('code', response.code)
 
-        if response.body and 'errors' in response.body:
+        if type(response.body) is dict:
             self._details = kwargs.get('details', response.body.get('errors'))
         else:
-            self._details = None
+            self._details = kwargs.get('details', [response.body])
 
     @property
     def response(self):
