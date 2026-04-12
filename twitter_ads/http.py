@@ -24,8 +24,8 @@ from twitter_ads.error import Error
 class Request(object):
     """Generic container for all API requests."""
 
-    _DEFAULT_DOMAIN = 'https://ads-api.twitter.com'
-    _SANDBOX_DOMAIN = 'https://ads-api-sandbox.twitter.com'
+    _DEFAULT_DOMAIN = 'https://ads-api.x.com'
+    _SANDBOX_DOMAIN = 'https://ads-api-sandbox.x.com'
 
     _HTTP_METHOD = [
         'get',
