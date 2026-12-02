@@ -7,7 +7,14 @@ from twitter_ads.account import Account
 from twitter_ads.campaign import LineItem
 from twitter_ads.client import Client
 from twitter_ads.cursor import Cursor
+from twitter_ads.enum import PAY_BY
 from twitter_ads import API_VERSION
+
+
+def test_line_item_impression_billing():
+    line_item = LineItem(None)
+    line_item.pay_by = PAY_BY.IMPRESSION
+    assert line_item.to_params()['pay_by'] == 'IMPRESSION'
 
 
 @responses.activate
