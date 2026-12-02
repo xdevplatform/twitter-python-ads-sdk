@@ -28,3 +28,19 @@ def test_decorator_deprecated():
         assert issubclass(log[-1].category, DeprecationWarning)
         assert "TestClass.test" in str(log[-1].message)
         assert "deprecated API" in str(log[-1].message)
+
+
+def test_deprecated_instance_method():
+    import warnings
+
+    class Resource(object):
+        @Deprecated('use attach instead')
+        def save(self, value):
+            return value
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter('always')
+        assert Resource().save(42) == 42
+    assert len(caught) == 1
+    assert caught[0].category is DeprecationWarning
+    assert 'Resource.save' in str(caught[0].message)

@@ -94,7 +94,8 @@ class Deprecated(object):
 
     def __call__(self, decorated, *args, **kwargs):
         def wrapper(*args, **kwargs):
-            method = "{}.{}".format(str(args[0].__name__), str(decorated.__name__))
+            owner = args[0] if isinstance(args[0], type) else type(args[0])
+            method = "{}.{}".format(owner.__name__, decorated.__name__)
             warnings.warn(
                 "{} => {}".format(method, self._message),
                 DeprecationWarning,
